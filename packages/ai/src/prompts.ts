@@ -10,12 +10,16 @@ const docxParserSystemPrompt = readPrompt("docx-parser-system.md");
 const docxParserUserPrompt = readPrompt("docx-parser-user.md");
 const pdfParserSystemPrompt = readPrompt("pdf-parser-system.md");
 const pdfParserUserPrompt = readPrompt("pdf-parser-user.md");
+const optimizeResumeSystemPrompt = readPrompt("optimize-resume-system.md");
+const optimizeResumeUserPromptTemplate = readPrompt("optimize-resume-user.md");
 
 export {
 	analyzeResumeSystemPrompt,
 	chatSystemPromptTemplate,
 	docxParserSystemPrompt,
 	docxParserUserPrompt,
+	optimizeResumeSystemPrompt,
+	optimizeResumeUserPromptTemplate,
 	pdfParserSystemPrompt,
 	pdfParserUserPrompt,
 };

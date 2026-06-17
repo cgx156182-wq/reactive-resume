@@ -30,12 +30,16 @@ import { Route as AgentThreadIdRouteImport } from "./routes/agent/$threadId";
 import { Route as UsernameSlugRouteImport } from "./routes/$username/$slug";
 import { Route as BuilderResumeIdRouteRouteImport } from "./routes/builder/$resumeId/route";
 import { Route as DashboardResumesIndexRouteImport } from "./routes/dashboard/resumes/index";
+import { Route as DashboardOptimizationIndexRouteImport } from "./routes/dashboard/optimization/index";
+import { Route as DashboardJdIndexRouteImport } from "./routes/dashboard/jd/index";
 import { Route as BuilderResumeIdIndexRouteImport } from "./routes/builder/$resumeId/index";
 import { Route as DashboardSettingsProfileRouteImport } from "./routes/dashboard/settings/profile";
 import { Route as DashboardSettingsPreferencesRouteImport } from "./routes/dashboard/settings/preferences";
 import { Route as DashboardSettingsJobSearchRouteImport } from "./routes/dashboard/settings/job-search";
 import { Route as DashboardSettingsDangerZoneRouteImport } from "./routes/dashboard/settings/danger-zone";
 import { Route as DashboardSettingsApiKeysRouteImport } from "./routes/dashboard/settings/api-keys";
+import { Route as DashboardOptimizationCreateRouteImport } from "./routes/dashboard/optimization/create";
+import { Route as DashboardJdUploadRouteImport } from "./routes/dashboard/jd/upload";
 import { Route as DashboardSettingsIntegrationsRouteRouteImport } from "./routes/dashboard/settings/integrations/route";
 import { Route as DashboardSettingsAuthenticationIndexRouteImport } from "./routes/dashboard/settings/authentication/index";
 
@@ -143,6 +147,17 @@ const DashboardResumesIndexRoute = DashboardResumesIndexRouteImport.update({
   path: "/resumes/",
   getParentRoute: () => DashboardRouteRoute,
 } as any);
+const DashboardOptimizationIndexRoute =
+  DashboardOptimizationIndexRouteImport.update({
+    id: "/optimization/",
+    path: "/optimization/",
+    getParentRoute: () => DashboardRouteRoute,
+  } as any);
+const DashboardJdIndexRoute = DashboardJdIndexRouteImport.update({
+  id: "/jd/",
+  path: "/jd/",
+  getParentRoute: () => DashboardRouteRoute,
+} as any);
 const BuilderResumeIdIndexRoute = BuilderResumeIdIndexRouteImport.update({
   id: "/",
   path: "/",
@@ -178,6 +193,17 @@ const DashboardSettingsApiKeysRoute =
     path: "/settings/api-keys",
     getParentRoute: () => DashboardRouteRoute,
   } as any);
+const DashboardOptimizationCreateRoute =
+  DashboardOptimizationCreateRouteImport.update({
+    id: "/optimization/create",
+    path: "/optimization/create",
+    getParentRoute: () => DashboardRouteRoute,
+  } as any);
+const DashboardJdUploadRoute = DashboardJdUploadRouteImport.update({
+  id: "/jd/upload",
+  path: "/jd/upload",
+  getParentRoute: () => DashboardRouteRoute,
+} as any);
 const DashboardSettingsIntegrationsRouteRoute =
   DashboardSettingsIntegrationsRouteRouteImport.update({
     id: "/settings/integrations",
@@ -212,12 +238,16 @@ export interface FileRoutesByFullPath {
   "/auth/": typeof AuthIndexRoute;
   "/dashboard/": typeof DashboardIndexRoute;
   "/dashboard/settings/integrations": typeof DashboardSettingsIntegrationsRouteRoute;
+  "/dashboard/jd/upload": typeof DashboardJdUploadRoute;
+  "/dashboard/optimization/create": typeof DashboardOptimizationCreateRoute;
   "/dashboard/settings/api-keys": typeof DashboardSettingsApiKeysRoute;
   "/dashboard/settings/danger-zone": typeof DashboardSettingsDangerZoneRoute;
   "/dashboard/settings/job-search": typeof DashboardSettingsJobSearchRoute;
   "/dashboard/settings/preferences": typeof DashboardSettingsPreferencesRoute;
   "/dashboard/settings/profile": typeof DashboardSettingsProfileRoute;
   "/builder/$resumeId/": typeof BuilderResumeIdIndexRoute;
+  "/dashboard/jd/": typeof DashboardJdIndexRoute;
+  "/dashboard/optimization/": typeof DashboardOptimizationIndexRoute;
   "/dashboard/resumes/": typeof DashboardResumesIndexRoute;
   "/dashboard/settings/authentication/": typeof DashboardSettingsAuthenticationIndexRoute;
 }
@@ -238,12 +268,16 @@ export interface FileRoutesByTo {
   "/auth": typeof AuthIndexRoute;
   "/dashboard": typeof DashboardIndexRoute;
   "/dashboard/settings/integrations": typeof DashboardSettingsIntegrationsRouteRoute;
+  "/dashboard/jd/upload": typeof DashboardJdUploadRoute;
+  "/dashboard/optimization/create": typeof DashboardOptimizationCreateRoute;
   "/dashboard/settings/api-keys": typeof DashboardSettingsApiKeysRoute;
   "/dashboard/settings/danger-zone": typeof DashboardSettingsDangerZoneRoute;
   "/dashboard/settings/job-search": typeof DashboardSettingsJobSearchRoute;
   "/dashboard/settings/preferences": typeof DashboardSettingsPreferencesRoute;
   "/dashboard/settings/profile": typeof DashboardSettingsProfileRoute;
   "/builder/$resumeId": typeof BuilderResumeIdIndexRoute;
+  "/dashboard/jd": typeof DashboardJdIndexRoute;
+  "/dashboard/optimization": typeof DashboardOptimizationIndexRoute;
   "/dashboard/resumes": typeof DashboardResumesIndexRoute;
   "/dashboard/settings/authentication": typeof DashboardSettingsAuthenticationIndexRoute;
 }
@@ -270,12 +304,16 @@ export interface FileRoutesById {
   "/auth/": typeof AuthIndexRoute;
   "/dashboard/": typeof DashboardIndexRoute;
   "/dashboard/settings/integrations": typeof DashboardSettingsIntegrationsRouteRoute;
+  "/dashboard/jd/upload": typeof DashboardJdUploadRoute;
+  "/dashboard/optimization/create": typeof DashboardOptimizationCreateRoute;
   "/dashboard/settings/api-keys": typeof DashboardSettingsApiKeysRoute;
   "/dashboard/settings/danger-zone": typeof DashboardSettingsDangerZoneRoute;
   "/dashboard/settings/job-search": typeof DashboardSettingsJobSearchRoute;
   "/dashboard/settings/preferences": typeof DashboardSettingsPreferencesRoute;
   "/dashboard/settings/profile": typeof DashboardSettingsProfileRoute;
   "/builder/$resumeId/": typeof BuilderResumeIdIndexRoute;
+  "/dashboard/jd/": typeof DashboardJdIndexRoute;
+  "/dashboard/optimization/": typeof DashboardOptimizationIndexRoute;
   "/dashboard/resumes/": typeof DashboardResumesIndexRoute;
   "/dashboard/settings/authentication/": typeof DashboardSettingsAuthenticationIndexRoute;
 }
@@ -302,12 +340,16 @@ export interface FileRouteTypes {
     | "/auth/"
     | "/dashboard/"
     | "/dashboard/settings/integrations"
+    | "/dashboard/jd/upload"
+    | "/dashboard/optimization/create"
     | "/dashboard/settings/api-keys"
     | "/dashboard/settings/danger-zone"
     | "/dashboard/settings/job-search"
     | "/dashboard/settings/preferences"
     | "/dashboard/settings/profile"
     | "/builder/$resumeId/"
+    | "/dashboard/jd/"
+    | "/dashboard/optimization/"
     | "/dashboard/resumes/"
     | "/dashboard/settings/authentication/";
   fileRoutesByTo: FileRoutesByTo;
@@ -328,12 +370,16 @@ export interface FileRouteTypes {
     | "/auth"
     | "/dashboard"
     | "/dashboard/settings/integrations"
+    | "/dashboard/jd/upload"
+    | "/dashboard/optimization/create"
     | "/dashboard/settings/api-keys"
     | "/dashboard/settings/danger-zone"
     | "/dashboard/settings/job-search"
     | "/dashboard/settings/preferences"
     | "/dashboard/settings/profile"
     | "/builder/$resumeId"
+    | "/dashboard/jd"
+    | "/dashboard/optimization"
     | "/dashboard/resumes"
     | "/dashboard/settings/authentication";
   id:
@@ -359,12 +405,16 @@ export interface FileRouteTypes {
     | "/auth/"
     | "/dashboard/"
     | "/dashboard/settings/integrations"
+    | "/dashboard/jd/upload"
+    | "/dashboard/optimization/create"
     | "/dashboard/settings/api-keys"
     | "/dashboard/settings/danger-zone"
     | "/dashboard/settings/job-search"
     | "/dashboard/settings/preferences"
     | "/dashboard/settings/profile"
     | "/builder/$resumeId/"
+    | "/dashboard/jd/"
+    | "/dashboard/optimization/"
     | "/dashboard/resumes/"
     | "/dashboard/settings/authentication/";
   fileRoutesById: FileRoutesById;
@@ -528,6 +578,20 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof DashboardResumesIndexRouteImport;
       parentRoute: typeof DashboardRouteRoute;
     };
+    "/dashboard/optimization/": {
+      id: "/dashboard/optimization/";
+      path: "/optimization";
+      fullPath: "/dashboard/optimization/";
+      preLoaderRoute: typeof DashboardOptimizationIndexRouteImport;
+      parentRoute: typeof DashboardRouteRoute;
+    };
+    "/dashboard/jd/": {
+      id: "/dashboard/jd/";
+      path: "/jd";
+      fullPath: "/dashboard/jd/";
+      preLoaderRoute: typeof DashboardJdIndexRouteImport;
+      parentRoute: typeof DashboardRouteRoute;
+    };
     "/builder/$resumeId/": {
       id: "/builder/$resumeId/";
       path: "/";
@@ -568,6 +632,20 @@ declare module "@tanstack/react-router" {
       path: "/settings/api-keys";
       fullPath: "/dashboard/settings/api-keys";
       preLoaderRoute: typeof DashboardSettingsApiKeysRouteImport;
+      parentRoute: typeof DashboardRouteRoute;
+    };
+    "/dashboard/optimization/create": {
+      id: "/dashboard/optimization/create";
+      path: "/optimization/create";
+      fullPath: "/dashboard/optimization/create";
+      preLoaderRoute: typeof DashboardOptimizationCreateRouteImport;
+      parentRoute: typeof DashboardRouteRoute;
+    };
+    "/dashboard/jd/upload": {
+      id: "/dashboard/jd/upload";
+      path: "/jd/upload";
+      fullPath: "/dashboard/jd/upload";
+      preLoaderRoute: typeof DashboardJdUploadRouteImport;
       parentRoute: typeof DashboardRouteRoute;
     };
     "/dashboard/settings/integrations": {
@@ -644,11 +722,15 @@ const AuthRouteRouteWithChildren = AuthRouteRoute._addFileChildren(
 interface DashboardRouteRouteChildren {
   DashboardIndexRoute: typeof DashboardIndexRoute;
   DashboardSettingsIntegrationsRouteRoute: typeof DashboardSettingsIntegrationsRouteRoute;
+  DashboardJdUploadRoute: typeof DashboardJdUploadRoute;
+  DashboardOptimizationCreateRoute: typeof DashboardOptimizationCreateRoute;
   DashboardSettingsApiKeysRoute: typeof DashboardSettingsApiKeysRoute;
   DashboardSettingsDangerZoneRoute: typeof DashboardSettingsDangerZoneRoute;
   DashboardSettingsJobSearchRoute: typeof DashboardSettingsJobSearchRoute;
   DashboardSettingsPreferencesRoute: typeof DashboardSettingsPreferencesRoute;
   DashboardSettingsProfileRoute: typeof DashboardSettingsProfileRoute;
+  DashboardJdIndexRoute: typeof DashboardJdIndexRoute;
+  DashboardOptimizationIndexRoute: typeof DashboardOptimizationIndexRoute;
   DashboardResumesIndexRoute: typeof DashboardResumesIndexRoute;
   DashboardSettingsAuthenticationIndexRoute: typeof DashboardSettingsAuthenticationIndexRoute;
 }
@@ -657,11 +739,15 @@ const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
   DashboardIndexRoute: DashboardIndexRoute,
   DashboardSettingsIntegrationsRouteRoute:
     DashboardSettingsIntegrationsRouteRoute,
+  DashboardJdUploadRoute: DashboardJdUploadRoute,
+  DashboardOptimizationCreateRoute: DashboardOptimizationCreateRoute,
   DashboardSettingsApiKeysRoute: DashboardSettingsApiKeysRoute,
   DashboardSettingsDangerZoneRoute: DashboardSettingsDangerZoneRoute,
   DashboardSettingsJobSearchRoute: DashboardSettingsJobSearchRoute,
   DashboardSettingsPreferencesRoute: DashboardSettingsPreferencesRoute,
   DashboardSettingsProfileRoute: DashboardSettingsProfileRoute,
+  DashboardJdIndexRoute: DashboardJdIndexRoute,
+  DashboardOptimizationIndexRoute: DashboardOptimizationIndexRoute,
   DashboardResumesIndexRoute: DashboardResumesIndexRoute,
   DashboardSettingsAuthenticationIndexRoute:
     DashboardSettingsAuthenticationIndexRoute,
