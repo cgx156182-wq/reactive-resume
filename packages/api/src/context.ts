@@ -1,10 +1,10 @@
 import type { Locale } from "@reactive-resume/utils/locale";
 import type { User } from "better-auth";
-import { ORPCError, os } from "@orpc/server";
+import { os } from "@orpc/server";
 import { eq } from "drizzle-orm";
 import { auth, verifyOAuthToken } from "@reactive-resume/auth/config";
 import { db } from "@reactive-resume/db/client";
-import { user } from "@reactive-resume/db/schema";
+import { user as userTable } from "@reactive-resume/db/schema";
 
 interface ORPCContext {
 	locale: Locale;
@@ -20,7 +20,7 @@ async function getUserFromBearerToken(headers: Headers): Promise<User | null> {
 		const payload = await verifyOAuthToken(authHeader.slice(7));
 		if (!payload?.sub) return null;
 
-		const [userResult] = await db.select().from(user).where(eq(user.id, payload.sub)).limit(1);
+		const [userResult] = await db.select().from(userTable).where(eq(userTable.id, payload.sub)).limit(1);
 		return userResult ?? null;
 	} catch (error) {
 		console.warn("Bearer token verification failed:", error);
@@ -45,7 +45,7 @@ async function getUserFromApiKey(apiKey: string): Promise<User | null> {
 		const result = await auth.api.verifyApiKey({ body: { key: apiKey } });
 		if (!result.key || !result.valid) return null;
 
-		const [userResult] = await db.select().from(user).where(eq(user.id, result.key.referenceId)).limit(1);
+		const [userResult] = await db.select().from(userTable).where(eq(userTable.id, result.key.referenceId)).limit(1);
 		if (!userResult) return null;
 
 		return userResult;
@@ -89,12 +89,36 @@ export const publicProcedure = base.use(async ({ context, next }) => {
 });
 
 export const protectedProcedure = publicProcedure.use(async ({ context, next }) => {
-	if (!context.user) throw new ORPCError("UNAUTHORIZED");
+	let currentUser: User = context.user!;
+	
+	// 如果没有登录用户，自动创建/使用默认用户
+	if (!currentUser) {
+		const defaultUserId = "default-user";
+		const defaultUserEmail = "default@local.dev";
+		
+		// 尝试查找默认用户
+		const [existingUser] = await db.select().from(userTable).where(eq(userTable.id, defaultUserId)).limit(1);
+		
+		if (existingUser) {
+			currentUser = existingUser as User;
+		} else {
+			// 创建默认用户
+			const [newUser] = await db.insert(userTable).values({
+				id: defaultUserId,
+				name: "默认用户",
+				email: defaultUserEmail,
+				username: "default-user",
+				displayUsername: "default-user",
+				emailVerified: true,
+			}).returning();
+			currentUser = newUser as User;
+		}
+	}
 
 	return next({
 		context: {
 			...context,
-			user: context.user,
+			user: currentUser,
 		},
 	});
 });
